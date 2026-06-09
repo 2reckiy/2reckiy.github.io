@@ -4,9 +4,11 @@
 # but avoid unnecessary updates by checking staged files
 
 if git diff --cached --name-only | grep -qE "(package.json|package-lock.json)"; then
-  echo "Updating playground dependency..."
-
+  echo "Force-updating playground dependency from GitHub..."
+  
   npm update playground >/dev/null 2>&1
+  # Specifying the package explicitly forces npm to look up the remote HEAD commit
+  # npm install playground@github:2reckiy/playground >/dev/null 2>&1
 
   git diff --quiet package-lock.json || git add package-lock.json
 fi

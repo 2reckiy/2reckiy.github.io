@@ -17,20 +17,18 @@
 
   font: 18px/1.45 var(--mono);
   letter-spacing: 0.01em;
-  color: var(--text);
-  background: var(--bg);
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-* {
-  box-sizing: border-box;
+#root {
+  min-height: 100svh;
 }
 
-html {
-  background: var(--bg);
+* {
+  box-sizing: border-box;
 }
 
 body {
@@ -40,6 +38,7 @@ body {
   background: var(--bg);
 }
 
+html,
 body,
 input,
 button,
@@ -57,8 +56,4 @@ textarea {
 
 a {
   color: inherit;
-}
-
-#root {
-  min-height: 100svh;
 }

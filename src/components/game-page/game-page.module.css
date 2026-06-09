@@ -64,8 +64,9 @@
   line-height: 1.1;
 }
 
+.gameHeading .sectionEyebrow,
 .gameHeading h2 {
-  margin-top: 4px;
+  margin: 0;
 }
 
 .gameTools {
@@ -94,6 +95,7 @@
 .gameBadge,
 .ghostButton {
   min-height: 48px;
+  max-height: 48px;
 }
 
 .gameSelect {
@@ -101,7 +103,7 @@
   border: 1px solid rgba(33, 28, 22, 0.14);
   border-radius: 14px;
   background: rgba(255, 255, 255, 0.85);
-  padding: 14px 16px;
+  padding: 4px 16px;
   font: inherit;
   color: var(--text-strong);
 }
@@ -166,6 +168,7 @@
 .gamePageFocused .gameBadge,
 .gamePageFocused .ghostButton {
   min-height: 40px;
+  max-height: 40px;
 }
 
 .gameMain {

@@ -9,9 +9,13 @@ export const useGamesStore = create(
       catalogue: null, // The JSON data from your dependency
       votes: {}, // Format: { "gameId-v1": 10, "gameId-v2": 5 }
       userVotes: {}, // To track if THIS user already voted
+      catalogueConfig: null,
 
       // Load the JSON data from your npm package
       setCatalogue: (data) => set({ catalogue: data }),
+
+      // Sync config from Firebase
+      setCatalogueConfig: (config) => set({ catalogueConfig: config }),
 
       // Sync votes from Firebase listener (called by your hook)
       syncVotes: (firebaseVotes) => {
@@ -67,8 +71,11 @@ export const useGamesStore = create(
     }),
     {
       name: "playground-games-storage", // key in LocalStorage
-      //   storage: createJSONStorage(() => localStorage),
-      partialize: (state) => ({ userVotes: state.userVotes }), // ONLY save these!
+      // storage: createJSONStorage(() => localStorage),
+      // ONLY save these!
+      partialize: (state) => ({
+        userVotes: state.userVotes,
+      }),
     },
   ),
 );

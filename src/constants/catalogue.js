@@ -1,0 +1,1 @@
+export const CATALOGUE_NEW_GAME_THRESHOLD = 3 * 24 * 60 * 60 * 1000; // 3 days in ms

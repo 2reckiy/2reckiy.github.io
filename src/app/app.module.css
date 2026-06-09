@@ -1,0 +1,9 @@
+.appThemeWrapper {
+  min-height: 100svh;
+  background:
+    radial-gradient(circle at top left, rgba(181, 146, 102, 0.18), transparent 28%),
+    linear-gradient(180deg, #f5f0e7 0%, #ece5d8 100%);
+  color: var(--text);
+  display: flex;
+  flex-direction: column;
+}

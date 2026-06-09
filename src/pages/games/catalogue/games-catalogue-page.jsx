@@ -1,160 +1,32 @@
-import { startTransition, useDeferredValue, useEffect, useMemo, useState } from "react";
 import classNames from "classnames";
 import { FaPlay, FaPuzzlePiece } from "react-icons/fa6";
-import snakeImage from "./assets/images/snake-logo.jpg";
-import catcherImage from "./assets/images/catcher-logo.png";
-import { GameCatcher } from "./components/game-catcher/game-catcher";
-import { GameSnake } from "./components/game-snake/game-snake";
-import { GamePage } from "./components/game-page/game-page";
-import { useGamesStore } from "./store/games-store";
-import { useFirebaseSync } from "./firebase/use-firebase-sync";
-import styles from "./App.module.css";
-import catalogue from "playground/output/catalogue.json";
+import { GamePage } from "../../../components/game-page/game-page";
+import { CATALOGUE_NEW_GAME_THRESHOLD } from '../../../constants/catalogue';
+import { getTotalVotes, useGamesCatalogue } from './use-games-catalogue';
+import styles from "./games-catalogue-page.module.css";
 
-const NATIVE_GAMES = {
-  snake: {
-    id: "snake",
-    title: "Snake",
-    summary: "A small built-in arcade game made directly in React.",
-    backgroundImage: `url(${snakeImage})`,
-    backgroundColor: "#15304d",
-    isFramed: false,
-    versions: [],
-    typeLabel: "Native",
-    render: GameSnake,
-  },
-  catcher: {
-    id: "catcher",
-    title: "Catcher",
-    summary: "A bright reflex game sitting alongside the HTML archive.",
-    backgroundImage: `url(${catcherImage})`,
-    backgroundColor: "#28563f",
-    isFramed: false,
-    versions: [],
-    typeLabel: "Native",
-    render: GameCatcher,
-  },
-};
-
-const prettifyTitle = (value) =>
-  value
-    .replace(/-/g, " ")
-    .replace(/([a-z])([A-Z])/g, "$1 $2")
-    .replace(/\b\w/g, (char) => char.toUpperCase());
-
-const buildGamesMap = () => {
-  const games = { ...NATIVE_GAMES };
-
-  catalogue?.games.forEach((game) => {
-    if (games[game.id]) {
-      return;
-    }
-
-    games[game.id] = {
-      id: game.id,
-      title: game.title || prettifyTitle(game.id),
-      summary: `${game.versions.length + 1} playable build${game.versions.length ? "s" : ""} from the HTML/CSS/JS archive.`,
-      backgroundColor: "#1c1a16",
-      isFramed: true,
-      versions: game.versions,
-      typeLabel: "HTML",
-      path: `${catalogue.path}/${game.id}/index.html`,
-    };
-  });
-
-  return games;
-};
-
-const getTotalVotes = (votes, gameId) =>
-  Object.entries(votes).reduce((sum, [voteKey, count]) => {
-    return voteKey.startsWith(`${gameId}-v`) ? sum + count : sum;
-  }, 0);
-
-export const App = () => {
-  const { votes, userVotes, toggleVote, setCatalogue } = useGamesStore();
-  const [selectedGameId, setSelectedGameId] = useState(null);
-  const [selectedVersion, setSelectedVersion] = useState("");
-  const [searchValue, setSearchValue] = useState("");
-  const [activeFilter, setActiveFilter] = useState("all");
-  const deferredSearchValue = useDeferredValue(searchValue);
-
-  const games = useMemo(buildGamesMap, []);
-  const gamesList = useMemo(() => Object.values(games), [games]);
-  const selectedGame = selectedGameId ? games[selectedGameId] : null;
-  const isVoted = selectedGame && !!userVotes[`${selectedGame.id}-v${selectedVersion}`];
-  const votesCount = (selectedGame && votes[`${selectedGame.id}-v${selectedVersion}`]) || 0;
-
-  useFirebaseSync();
-
-  useEffect(() => {
-    setCatalogue(catalogue);
-  }, [setCatalogue]);
-
-  useEffect(() => {
-    setSelectedVersion("");
-  }, [selectedGameId]);
-
-  const filteredGames = useMemo(() => {
-    const normalizedQuery = deferredSearchValue.trim().toLowerCase();
-
-    return gamesList
-      .filter((game) => {
-        if (activeFilter === "native") {
-          return !game.isFramed;
-        }
-
-        if (activeFilter === "html") {
-          return game.isFramed;
-        }
-
-        return true;
-      })
-      .filter((game) => {
-        if (!normalizedQuery) {
-          return true;
-        }
-
-        const searchText = [game.title, game.id, game.summary].join(" ").toLowerCase();
-        return searchText.includes(normalizedQuery);
-      })
-      .sort((gameA, gameB) => gameA.title.localeCompare(gameB.title));
-  }, [activeFilter, deferredSearchValue, gamesList]);
-
-  const featuredGames = useMemo(
-    () =>
-      gamesList
-        .map((game) => ({
-          ...game,
-          totalVotes: getTotalVotes(votes, game.id),
-        }))
-        .sort((gameA, gameB) => {
-          if (gameB.totalVotes !== gameA.totalVotes) {
-            return gameB.totalVotes - gameA.totalVotes;
-          }
-
-          return gameA.title.localeCompare(gameB.title);
-        })
-        .slice(0, 4),
-    [gamesList, votes],
-  );
-
-  const gamePath = useMemo(
-    () =>
-      selectedGame && selectedVersion
-        ? selectedGame.path.replace("index.html", `index${selectedVersion}.html`)
-        : selectedGame?.path,
-    [selectedGame, selectedVersion],
-  );
-
-  const handleSelectGame = (gameId) => {
-    startTransition(() => {
-      setSelectedGameId(gameId);
-    });
-  };
-
-  const handleVote = (gameId, version) => {
-    toggleVote(gameId, version);
-  };
+export const GamesCataloguePage = () => {
+  const {
+    activeFilter,
+    buildsCount,
+    catalogueLastSeen,
+    featuredGames,
+    filteredGames,
+    gamePath,
+    gamesList,
+    handleSelectGame,
+    handleVote,
+    isVoted,
+    searchValue,
+    selectedGame,
+    selectedVersion,
+    setActiveFilter,
+    setSearchValue,
+    setSelectedGameId,
+    setSelectedVersion,
+    votes,
+    votesCount,
+  } = useGamesCatalogue();
 
   return (
     <div className={styles.appShell}>
@@ -177,10 +49,7 @@ export const App = () => {
               </div>
               <div className={styles.introStat}>
                 <span className={styles.introStatValue}>
-                  {catalogue.games.reduce(
-                    (sum, game) => sum + game.versions.length + 1,
-                    Object.keys(NATIVE_GAMES).length,
-                  )}
+                  {buildsCount}
                 </span>
                 <span className={styles.introStatLabel}>builds</span>
               </div>
@@ -214,6 +83,9 @@ export const App = () => {
 
                   <div className={styles.gameCardBody}>
                     <div className={styles.gameMetaRow}>
+                      {catalogueLastSeen - game.updatedAt <= CATALOGUE_NEW_GAME_THRESHOLD && (
+                        <span className={classNames(styles.metaPill, styles.metaPillNew)}>New</span>
+                      )}
                       <span className={classNames(styles.metaPill, styles.metaPillType)}>{game.typeLabel}</span>
                       <span className={classNames(styles.metaPill, styles.metaPillBuilds)}>
                         {game.versions.length + 1} builds
@@ -252,6 +124,7 @@ export const App = () => {
                 <div className={styles.filterGroup} role="tablist" aria-label="Game filters">
                   {[
                     ["all", "All"],
+                    ["new", "New"],
                     ["html", "HTML"],
                     ["native", "Native"],
                   ].map(([value, label]) => (
@@ -289,6 +162,9 @@ export const App = () => {
                     <div className={styles.gameCardBody}>
                       <div>
                         <div className={styles.gameMetaRow}>
+                          {catalogueLastSeen - game.updatedAt <= CATALOGUE_NEW_GAME_THRESHOLD && (
+                            <span className={classNames(styles.metaPill, styles.metaPillNew)}>New</span>
+                          )}
                           <span className={classNames(styles.metaPill, styles.metaPillType)}>{game.typeLabel}</span>
                           <span className={classNames(styles.metaPill, styles.metaPillBuilds)}>
                             {game.versions.length + 1} builds
