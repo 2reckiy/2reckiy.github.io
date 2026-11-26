@@ -1,22 +1,57 @@
 import { useState } from "react";
 import classNames from "classnames";
-import { FaArrowLeftLong, FaCompress, FaExpand } from "react-icons/fa6";
+import { NavLink, useNavigate, useParams } from "react-router";
+import { ArrowLeft, Maximize2, Minimize2 } from "lucide-react";
+import cartridgeUrl from '../../assets/images/cartridge.png';
+import { getGameRoute, ROUTES } from "../../app/routes";
+import { useGamesCatalogue } from "../../hooks/use-games-catalogue";
 import { AudioProvider } from "../../providers/audio-provider";
-import { GameFrame } from "../game-frame/game-frame";
-import { GameVoting } from "../game-voting/game-voting";
+import { GameVoting } from "../../components/game-voting/game-voting";
+import { GameFrame } from "./components/game-frame/game-frame";
 import styles from "./game-page.module.css";
 
-export const GamePage = ({
-  game,
-  gamePath,
-  selectedVersion,
-  setSelectedVersion,
-  votesCount,
-  isVoted,
-  onVote,
-  onBack,
-}) => {
+const LostCartridge = () => (
+  <main className={styles.notFoundPage}>
+    <section className={styles.lostCard} aria-labelledby="lost-cartridge-title">
+      <p className={styles.errorCode}>404</p>
+      <img 
+        src={cartridgeUrl} 
+        className={styles.cartridgeIcon}
+        alt="Cartridge Icon" 
+        width={100} 
+        height={100} 
+      />
+      <h1 id="lost-cartridge-title" className={styles.glitchTitle} data-text="Lost Cartridge">
+        Lost Cartridge
+      </h1>
+      <p className={styles.lostMessage}>This game got lost in the static. It must be on another shelf.</p>
+      <NavLink className={styles.backLink} to={ROUTES.GAMES}>
+        Back to catalogue
+      </NavLink>
+    </section>
+  </main>
+);
+
+export const GamePage = () => {
+  const { gameId, gameVersion } = useParams();
+  const navigate = useNavigate();
   const [isFocused, setIsFocused] = useState(true);
+  const { gamesList, votes, userVotes, handleVote } = useGamesCatalogue();
+  const game = gamesList.find((entry) => entry.id === gameId);
+  const isValidVersion = game && (!gameVersion || game.versions.includes(gameVersion));
+
+  if (!game || !isValidVersion) return <LostCartridge />;
+
+  const selectedVersion = gameVersion ?? "";
+  const voteKey = `${game.id}-v${selectedVersion}`;
+  const votesCount = votes[voteKey] ?? 0;
+  const isVoted = Boolean(userVotes[voteKey]);
+  const lastSlash = game.path?.lastIndexOf("/") ?? -1;
+  const gameDirectory = lastSlash >= 0 ? game.path.slice(0, lastSlash) : "";
+  const gamePath = selectedVersion
+    ? `${gameDirectory}/${selectedVersion}.html`
+    : game.path;
+  const NativeGame = game.render;
 
   return (
     <div className={classNames(styles.gamePage, { [styles.gamePageFocused]: isFocused })}>
@@ -26,10 +61,10 @@ export const GamePage = ({
             <button
               type="button"
               className={styles.backButton}
-              onClick={onBack}
-              aria-label="Back to library"
+              onClick={() => navigate(ROUTES.GAMES)}
+              aria-label="Back to catalogue"
             >
-              <FaArrowLeftLong />
+              <ArrowLeft size={18} />
             </button>
 
             <div className={styles.gameHeading}>
@@ -40,17 +75,17 @@ export const GamePage = ({
 
           <div className={styles.gameTools}>
             <button type="button" className={styles.ghostButton} onClick={() => setIsFocused((current) => !current)}>
-              {isFocused ? <FaExpand /> : <FaCompress />}
+              {isFocused ? <Minimize2 size={15} /> : <Maximize2 size={15} />}
               {isFocused ? "Details" : "Full screen"}
             </button>
 
-            <div className={classNames(styles.gameSelectWrap, {[styles.gameSelectWrapSingle]: !game.versions?.length})}>
+            <div className={classNames(styles.gameSelectWrap, { [styles.gameSelectWrapSingle]: !game.versions?.length })}>
               {game.versions?.length ? (
                 <select
                   className={styles.gameSelect}
                   aria-label="Select build"
                   value={selectedVersion}
-                  onChange={(event) => setSelectedVersion(event.target.value)}
+                  onChange={(event) => navigate(getGameRoute(game.id, event.target.value))}
                 >
                   <option value="">Origin</option>
                   {game.versions.map((version) => (
@@ -69,7 +104,7 @@ export const GamePage = ({
               version={selectedVersion}
               votesCount={votesCount}
               voted={isVoted}
-              onVote={onVote}
+              onVote={handleVote}
               compact={isFocused}
             />
           </div>
@@ -103,7 +138,7 @@ export const GamePage = ({
 
         <section className={styles.gameContent}>
           <AudioProvider>
-            {game.isFramed ? <GameFrame gamePath={gamePath} /> : game.render && <game.render />}
+            {game.isFramed ? <GameFrame gamePath={gamePath} /> : NativeGame && <NativeGame />}
           </AudioProvider>
         </section>
       </main>

@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import * as styles from "./game-frame.module.css";
 
-const gameModules = import.meta.glob("../../../node_modules/playground/games/**/*.html", {
+const gameModules = import.meta.glob("../../../../../node_modules/playground/games/**/*.html", {
   query: "?raw",
   import: "default",
   eager: false, // Set to true if you want them all loaded immediately
@@ -9,7 +9,7 @@ const gameModules = import.meta.glob("../../../node_modules/playground/games/**/
 
 const loadGame = async (gamePath) => {
   // Construct the exact key used in the glob (must match the path above)
-  const fullPath = `../../../node_modules/playground/${gamePath}`;
+  const fullPath = `../../../../../node_modules/playground/${gamePath}`;
 
   if (gameModules[fullPath]) {
     // Calling the function returns the raw HTML string

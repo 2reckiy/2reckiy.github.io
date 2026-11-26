@@ -1,13 +1,13 @@
 import { startTransition, useDeferredValue, useEffect, useMemo, useState } from "react";
-import snakeImage from "../../assets/images/snake-logo.jpg";
-import catcherImage from "../../assets/images/catcher-logo.png";
-import gcgImage from "../../assets/images/gcg-logo.png";
-import { GameCatcher } from "../../components/game-catcher/game-catcher";
-import { GameSnake } from "../../components/game-snake/game-snake";
-import { GameColorsOnGrid } from '../../games/game-colors-on-grid/game-colors-on-grid';
-import { useFirebaseSync } from "../../firebase/use-firebase-sync";
-import { useGamesStore } from "../../store/games-store";
-import { CATALOGUE_NEW_GAME_THRESHOLD } from "../../constants/catalogue";
+import snakeImage from "../assets/images/snake-logo.jpg";
+import catcherImage from "../assets/images/catcher-logo.png";
+import gcgImage from "../assets/images/gcg-logo.png";
+import { GameCatcher } from "../components/game-catcher/game-catcher";
+import { GameSnake } from "../components/game-snake/game-snake";
+import { GameColorsOnGrid } from '../games/game-colors-on-grid/game-colors-on-grid';
+import { useFirebaseSync } from "../firebase/use-firebase-sync";
+import { useGamesStore } from "../store/games-store";
+import { CATALOGUE_NEW_GAME_THRESHOLD } from "../constants/catalogue";
 import catalogue from "playground/output/catalogue.json";
 
 const NATIVE_GAMES = {
@@ -159,13 +159,14 @@ export const useGamesCatalogue = () => {
     [gamesList, votes],
   );
 
-  const gamePath = useMemo(
-    () =>
-      selectedGame && selectedVersion
-        ? `${selectedVersion}.html`
-        : selectedGame?.path,
-    [selectedGame, selectedVersion],
-  );
+  const gamePath = useMemo(() => {
+    if (!selectedGame) return undefined;
+    if (!selectedVersion || !selectedGame.path) return selectedGame.path;
+
+    const lastSlash = selectedGame.path.lastIndexOf("/");
+    const gameDirectory = selectedGame.path.slice(0, lastSlash);
+    return `${gameDirectory}/${selectedVersion}.html`;
+  }, [selectedGame, selectedVersion]);
 
   const handleSelectGame = (gameId) => {
     startTransition(() => {
@@ -195,6 +196,7 @@ export const useGamesCatalogue = () => {
     setSearchValue,
     setSelectedGameId,
     setSelectedVersion,
+    userVotes,
     votes,
     votesCount,
   };
