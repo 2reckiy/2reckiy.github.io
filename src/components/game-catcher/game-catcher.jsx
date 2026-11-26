@@ -119,7 +119,7 @@ export const GameCatcher = () => {
     initGame();
 
     return () => {
-      engine.close();
+      engine?.close();
       engineRef.current = null;
       engine = null;
 

@@ -1,7 +1,7 @@
 import classNames from "classnames";
 import { FaPlay, FaPuzzlePiece } from "react-icons/fa6";
-import { GamePage } from "../../../components/game-page/game-page";
-import { CATALOGUE_NEW_GAME_THRESHOLD } from '../../../constants/catalogue';
+import { GamePage } from '../../components/game-page/game-page';
+import { CATALOGUE_NEW_GAME_THRESHOLD } from '../../constants/catalogue';
 import { getTotalVotes, useGamesCatalogue } from './use-games-catalogue';
 import styles from "./games-catalogue-page.module.css";
 
@@ -29,7 +29,7 @@ export const GamesCataloguePage = () => {
   } = useGamesCatalogue();
 
   return (
-    <div className={styles.appShell}>
+    <>
       {!selectedGame ? (
         <main className={styles.cataloguePage}>
           <section className={styles.introPanel}>
@@ -205,6 +205,6 @@ export const GamesCataloguePage = () => {
           onBack={() => setSelectedGameId(null)}
         />
       )}
-    </div>
+    </>
   );
 };

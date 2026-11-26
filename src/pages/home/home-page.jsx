@@ -7,11 +7,11 @@ import { ROUTES } from '../../app/routes';
 export const HomePage = () => {
   return (
     <main className={styles.homePage}>
-      <section className={styles.introPanel}>
+      <header className={styles.introPanel}>
         <div className={styles.introCopy}>
           <p className={styles.eyebrow}>2reckiy playground</p>
         </div>
-      </section>
+      </header>
 
       <section className={styles.sectionBlock}>
         <div className={styles.dashboardGrid}>

@@ -1,5 +1,5 @@
 import { HomePage } from "../pages/home/home-page";
-import { GamesCataloguePage } from "../pages/games/catalogue/games-catalogue-page";
+import { GamesCataloguePage } from "../pages/games-catalogue/games-catalogue-page";
 
 export const ROUTES = {
   HOME: "/",

@@ -1,11 +1,13 @@
 import { startTransition, useDeferredValue, useEffect, useMemo, useState } from "react";
-import snakeImage from "../../../assets/images/snake-logo.jpg";
-import catcherImage from "../../../assets/images/catcher-logo.png";
-import { GameCatcher } from "../../../components/game-catcher/game-catcher";
-import { GameSnake } from "../../../components/game-snake/game-snake";
-import { useFirebaseSync } from "../../../firebase/use-firebase-sync";
-import { useGamesStore } from "../../../store/games-store";
-import { CATALOGUE_NEW_GAME_THRESHOLD } from "../../../constants/catalogue";
+import snakeImage from "../../assets/images/snake-logo.jpg";
+import catcherImage from "../../assets/images/catcher-logo.png";
+import gcgImage from "../../assets/images/gcg-logo.png";
+import { GameCatcher } from "../../components/game-catcher/game-catcher";
+import { GameSnake } from "../../components/game-snake/game-snake";
+import { GameColorsOnGrid } from '../../games/game-colors-on-grid/game-colors-on-grid';
+import { useFirebaseSync } from "../../firebase/use-firebase-sync";
+import { useGamesStore } from "../../store/games-store";
+import { CATALOGUE_NEW_GAME_THRESHOLD } from "../../constants/catalogue";
 import catalogue from "playground/output/catalogue.json";
 
 const NATIVE_GAMES = {
@@ -30,6 +32,17 @@ const NATIVE_GAMES = {
     versions: [],
     typeLabel: "Native",
     render: GameCatcher,
+  },
+  colorsOnGrid: {
+    id: "colorsOnGrid",
+    title: "Colors on Grid",
+    summary: "A bright reflex game sitting alongside the HTML archive.",
+    backgroundImage: `url(${gcgImage})`,
+    backgroundColor: "#0b0d12",
+    isFramed: false,
+    versions: [],
+    typeLabel: "Native",
+    render: GameColorsOnGrid,
   },
 };
 
@@ -57,7 +70,7 @@ const buildGamesMap = () => {
       typeLabel: "HTML",
       createdAt: game.createdAt,
       updatedAt: game.updatedAt,
-      path: `${catalogue.path}/${game.id}/index.html`,
+      path: `${catalogue.path}/${game.id}/${game.path}`,
     };
   });
 
@@ -149,7 +162,7 @@ export const useGamesCatalogue = () => {
   const gamePath = useMemo(
     () =>
       selectedGame && selectedVersion
-        ? selectedGame.path.replace("index.html", `index${selectedVersion}.html`)
+        ? `${selectedVersion}.html`
         : selectedGame?.path,
     [selectedGame, selectedVersion],
   );
