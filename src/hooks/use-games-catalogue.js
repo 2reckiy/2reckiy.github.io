@@ -1,5 +1,5 @@
 import { startTransition, useDeferredValue, useEffect, useMemo, useState } from "react";
-import catalogue from "playground/output/catalogue.json";
+import catalogue from '../data/playground-catalogue';
 import snakeImage from "../assets/images/snake-logo.jpg";
 import catcherImage from "../assets/images/catcher-logo.png";
 import gcgImage from "../assets/images/gcg-logo.png";
@@ -186,6 +186,7 @@ export const useGamesCatalogue = () => {
   };
 
   return {
+    catalogueVersion: catalogue.version,
     activeFilter,
     buildsCount,
     catalogueLastSeen,

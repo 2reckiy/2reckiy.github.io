@@ -3,11 +3,11 @@ import { NavLink } from "react-router";
 import { ROUTES } from "../../app/routes";
 import styles from "./site-header.module.css";
 
-export const SiteHeader = () => (
+export const SiteHeader = ({ catalogueVersion }) => (
   <header className={styles.siteHeader}>
     <NavLink className={styles.brand} to={ROUTES.HOME} end aria-label="2reckiy playground home">
       <span className={styles.brandMark}><Gamepad2 size={17} aria-hidden="true" /></span>
-      <span>2reckiy <strong>playground</strong></span>
+      <span>2reckiy <strong>playground</strong> {catalogueVersion}</span>
     </NavLink>
 
     <nav className={styles.navigation} aria-label="Main navigation">
