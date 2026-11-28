@@ -20,6 +20,8 @@ const NATIVE_GAMES = {
     isFramed: false,
     versions: [],
     typeLabel: "Native",
+    createdAt: new Date(2026, 4, 15).getTime(),
+    updatedAt: new Date(2026, 4, 15).getTime(),
     render: GameSnake,
   },
   catcher: {
@@ -30,6 +32,8 @@ const NATIVE_GAMES = {
     isFramed: false,
     versions: [],
     typeLabel: "Native",
+    createdAt: new Date(2026, 4, 15).getTime(),
+    updatedAt: new Date(2026, 4, 15).getTime(),
     render: GameCatcher,
   },
   colorsOnGrid: {
@@ -40,6 +44,8 @@ const NATIVE_GAMES = {
     isFramed: false,
     versions: [],
     typeLabel: "Native",
+    createdAt: new Date(2026, 10, 26).getTime(),
+    updatedAt: new Date(2026, 10, 26).getTime(),
     render: GameColorsOnGrid,
   },
   soundRivals: {
@@ -50,6 +56,8 @@ const NATIVE_GAMES = {
     isFramed: false,
     versions: [],
     typeLabel: "Native",
+    createdAt: new Date(2026, 10, 28).getTime(),
+    updatedAt: new Date(2026, 10, 28).getTime(),
     render: GameSoundRivals,
   },
 };
