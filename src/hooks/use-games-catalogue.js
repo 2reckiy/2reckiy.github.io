@@ -1,4 +1,5 @@
 import { startTransition, useDeferredValue, useEffect, useMemo, useState } from "react";
+import catalogue from "playground/output/catalogue.json";
 import snakeImage from "../assets/images/snake-logo.jpg";
 import catcherImage from "../assets/images/catcher-logo.png";
 import gcgImage from "../assets/images/gcg-logo.png";
@@ -8,7 +9,7 @@ import { GameColorsOnGrid } from '../games/game-colors-on-grid/game-colors-on-gr
 import { useFirebaseSync } from "../firebase/use-firebase-sync";
 import { useGamesStore } from "../store/games-store";
 import { CATALOGUE_NEW_GAME_THRESHOLD } from "../constants/catalogue";
-import catalogue from "playground/output/catalogue.json";
+import { GameSoundRivals } from '../games/game-sound-rivals/game-sound-rivals';
 
 const NATIVE_GAMES = {
   snake: {
@@ -16,7 +17,6 @@ const NATIVE_GAMES = {
     title: "Snake",
     summary: "A small built-in arcade game made directly in React.",
     backgroundImage: `url(${snakeImage})`,
-    backgroundColor: "#15304d",
     isFramed: false,
     versions: [],
     typeLabel: "Native",
@@ -27,7 +27,6 @@ const NATIVE_GAMES = {
     title: "Catcher",
     summary: "A bright reflex game sitting alongside the HTML archive.",
     backgroundImage: `url(${catcherImage})`,
-    backgroundColor: "#28563f",
     isFramed: false,
     versions: [],
     typeLabel: "Native",
@@ -38,11 +37,20 @@ const NATIVE_GAMES = {
     title: "Colors on Grid",
     summary: "A bright reflex game sitting alongside the HTML archive.",
     backgroundImage: `url(${gcgImage})`,
-    backgroundColor: "#0b0d12",
     isFramed: false,
     versions: [],
     typeLabel: "Native",
     render: GameColorsOnGrid,
+  },
+  soundRivals: {
+    id: "soundRivals",
+    title: "Sound Rivals",
+    summary: "A bright reflex game sitting alongside the HTML archive.",
+    backgroundImage: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAIAAACQd1PeAAAAEElEQVR4nGLaXrATEAAA//8DygHjffUiUAAAAABJRU5ErkJggg==",
+    isFramed: false,
+    versions: [],
+    typeLabel: "Native",
+    render: GameSoundRivals,
   },
 };
 
@@ -64,7 +72,6 @@ const buildGamesMap = () => {
       id: game.id,
       title: game.title || prettifyTitle(game.id),
       summary: `${game.versions.length + 1} playable build${game.versions.length ? "s" : ""} from the HTML/CSS/JS archive.`,
-      backgroundColor: "#1c1a16",
       isFramed: true,
       versions: game.versions,
       typeLabel: "HTML",
