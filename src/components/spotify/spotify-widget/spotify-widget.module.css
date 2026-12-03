@@ -1,0 +1,97 @@
+.widgetContainer { position: relative; min-width: 0; justify-self: center; }
+.compact.widgetContainer .widget { max-width: 245px; padding: 4px 7px; }
+.compact.widgetContainer .art { width: 24px; height: 24px; }
+.compact.widgetContainer .song, .compact.widgetContainer .artist { max-width: 105px; }
+.compact.offline { padding: 4px 7px; }
+.widget {
+  display: inline-flex;
+  max-width: 330px;
+  min-width: 0;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 9px;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  background: color-mix(in srgb, var(--bg) 92%, var(--text-strong));
+  color: var(--text-strong);
+  font: inherit;
+  font-size: 0.62rem;
+  line-height: 1.2;
+  text-align: left;
+}
+button.widget { cursor: pointer; transition: border-color 150ms ease, background 150ms ease; }
+button.widget:hover, button.widget:focus-visible { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 10%, var(--bg)); }
+button.widget:focus-visible { outline: 2px solid var(--accent-strong); outline-offset: 2px; }
+.offline { opacity: 0.76; white-space: nowrap; }
+.connectionState { justify-content: center; min-width: 34px; min-height: 34px; }
+.spinner {
+  width: 17px;
+  height: 17px;
+  flex: 0 0 auto;
+  border: 2px solid color-mix(in srgb, var(--accent) 25%, transparent);
+  border-top-color: var(--accent-strong);
+  border-radius: 50%;
+  animation: spin 700ms linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+.errorLogo { color: #b54840; }
+.errorText { color: #a43b35; font-size: 0.62rem; }
+.logoContainer {
+  display: flex;
+  gap: 4px;
+}
+.spotifyLogo {
+  width: 16px;
+  height: 16px;
+  flex: 0 0 auto;
+  color: var(--accent-strong);
+}
+.offlineText { color: var(--muted); font-size: 0.62rem; }
+.art { width: 28px; height: 28px; flex: 0 0 auto; border-radius: 4px; object-fit: cover; }
+.meta { display: flex; min-width: 0; flex-direction: column; gap: 2px; }
+.song, .artist { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.song { max-width: 150px; font-weight: 700; }
+.artist { max-width: 150px; color: var(--muted); font-size: 0.55rem; }
+.countdown { flex: 0 0 auto; color: var(--muted); font-size: 0.58rem; font-variant-numeric: tabular-nums; font-weight: 700; }
+.popover {
+  position: absolute;
+  z-index: 20;
+  top: calc(100% + 9px);
+  right: 0;
+  width: min(320px, calc(100vw - 24px));
+  padding: 13px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: color-mix(in srgb, var(--bg) 94%, var(--text-strong));
+  color: var(--text-strong);
+  box-shadow: 0 12px 30px color-mix(in srgb, var(--text-strong) 20%, transparent);
+}
+.popoverHeader { display: flex; align-items: center; justify-content: space-between; margin-bottom: 9px; }
+.close { padding: 0 3px; border: 0; background: transparent; color: var(--muted); font: inherit; font-size: 1.1rem; line-height: 1; cursor: pointer; }
+.close:hover { color: var(--text-strong); }
+.popoverBody { display: flex; align-items: center; gap: 11px; }
+.popoverArt { width: 64px; height: 64px; flex: 0 0 auto; border-radius: 5px; object-fit: cover; }
+.popoverDetails { display: flex; min-width: 0; flex-direction: column; }
+.popoverSong, .popoverArtist, .popoverAlbum { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.popoverSong { font-size: 0.72rem; }
+.popoverArtist, .popoverAlbum { color: var(--muted); font-size: 0.62rem; }
+.duration { color: var(--muted); font-size: 0.6rem; font-variant-numeric: tabular-nums; }
+.link { display: flex; color: var(--accent-strong); font-size: 0.63rem; font-weight: 700; text-decoration: none; }
+.link:hover { text-decoration: underline; }
+.externalLinkIcon {
+  height: 14px;
+}
+@media (max-width: 540px) {
+  .widget { max-width: 142px; gap: 5px; padding: 4px 5px; }
+  .art { width: 24px; height: 24px; }
+  .song, .artist { max-width: 60px; }
+  .artist { font-size: 0.48rem; }
+  .countdown { font-size: 0.5rem; }
+  .spotifyLogo { width: 14px; height: 14px; }
+  .spinner { width: 15px; height: 15px; }
+  .offlineText { font-size: 0.5rem; }
+  .errorText { font-size: 0.5rem; }
+  .popover { right: -5px; }
+}
+
+@media (prefers-reduced-motion: reduce) { .spinner { animation-duration: 1400ms; } }
