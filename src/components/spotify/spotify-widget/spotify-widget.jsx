@@ -4,7 +4,7 @@ import SpotifyLogo from "../../../assets/icons/spotify-logo.svg?react";
 import styles from "./spotify-widget.module.css";
 import { ExternalLinkIcon } from 'lucide-react';
 
-export default function SpotifyWidget({ compact = false, className = "" }) {
+export default function SpotifyWidget({ compact = false, showListeningLabel = false, className = "" }) {
   const [isDetailsOpen, setIsDetailsOpen] = useState(false);
   const isPlaying = useSpotifyStore((s) => s.isPlaying);
   const isConnecting = useSpotifyStore((s) => s.isConnecting);
@@ -39,6 +39,10 @@ export default function SpotifyWidget({ compact = false, className = "" }) {
 
   return (
     <div className={`${styles.widgetContainer} ${compact ? styles.compact : ""} ${className}`}>
+      {showListeningLabel && <div className={styles.listeningLabel}>
+        <SpotifyLogo className={styles.spotifyLogo} aria-hidden="true" />
+        <span>Listening to Spotify</span>
+      </div>}
       <button
         type="button"
         onClick={() => setIsDetailsOpen((open) => !open)}

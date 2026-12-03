@@ -5,7 +5,6 @@ import { getGameRoute, ROUTES } from "../../app/routes";
 import { CATALOGUE_NEW_GAME_THRESHOLD } from "../../constants/catalogue";
 import { useGamesCatalogue } from "../../hooks/use-games-catalogue";
 import styles from "./home-page.module.css";
-import SpotifyWidget from '../../components/spotify/spotify-widget/spotify-widget';
 
 const formatDate = (timestamp) => {
   if (!timestamp) return "Recently added";

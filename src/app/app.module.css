@@ -1,5 +1,5 @@
 .appThemeWrapper {
-  --site-header-height: 58px;
+  --header-height: 58px;
   height: 100svh;
   min-height: 0;
   background:

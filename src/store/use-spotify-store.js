@@ -61,6 +61,16 @@ let activeUserId = null;
 let isDestroyed = false;
 let connectionAttempts = 0;
 
+function stopCountdown() {
+  clearInterval(countdownTimer);
+  countdownTimer = null;
+}
+
+function startCountdown(get) {
+  if (countdownTimer) return;
+  countdownTimer = setInterval(() => get().tickCountdown(), 1000);
+}
+
 export const useSpotifyStore = create((set, get) => ({
   status: "idle", // "idle" | "connecting" | "live" | "error"
   isConnecting: false,
@@ -99,6 +109,12 @@ export const useSpotifyStore = create((set, get) => ({
       nextPopupOpen = false;
     }
 
+    if (next.isPlaying) {
+      startCountdown(get);
+    } else {
+      stopCountdown();
+    }
+
     set({
       status: "live",
       isConnecting: false,
@@ -110,10 +126,14 @@ export const useSpotifyStore = create((set, get) => ({
 
   tickCountdown: () => {
     const { isPlaying, endMs } = get();
-    if (!isPlaying) return;
+    if (!isPlaying) {
+      stopCountdown();
+      return;
+    }
 
     const now = Date.now();
     if (now >= endMs) {
+      stopCountdown();
       set({
         isPlaying: false,
         remainingMs: 0,
@@ -133,7 +153,7 @@ export const useSpotifyStore = create((set, get) => ({
 
     clearTimeout(reconnectTimer);
     clearInterval(heartbeatTimer);
-    clearInterval(countdownTimer);
+    stopCountdown();
     if (ws) {
       ws.onclose = null;
       ws.onerror = null;
@@ -141,10 +161,6 @@ export const useSpotifyStore = create((set, get) => ({
       ws.close();
       ws = null;
     }
-
-    countdownTimer = setInterval(() => {
-      get().tickCountdown();
-    }, 1000);
 
     set({ status: "connecting", isConnecting: true });
 
@@ -162,7 +178,7 @@ export const useSpotifyStore = create((set, get) => ({
     const stopTimers = () => {
       clearInterval(heartbeatTimer);
       clearTimeout(reconnectTimer);
-      clearInterval(countdownTimer);
+      stopCountdown();
       heartbeatTimer = null;
       reconnectTimer = null;
       countdownTimer = null;
@@ -280,7 +296,7 @@ export const useSpotifyStore = create((set, get) => ({
     isDestroyed = true;
     clearInterval(heartbeatTimer);
     clearTimeout(reconnectTimer);
-    clearInterval(countdownTimer);
+    stopCountdown();
     connectionAttempts = 0;
     if (ws) {
       ws.onclose = null;

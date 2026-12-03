@@ -1,0 +1,10 @@
+.fallback {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 7px;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  color: var(--muted);
+  font-size: 0.56rem;
+  white-space: nowrap;
+}

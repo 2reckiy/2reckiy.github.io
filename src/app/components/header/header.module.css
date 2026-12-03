@@ -1,7 +1,7 @@
-.siteHeader {
+.header {
   position: relative;
-  height: var(--site-header-height);
-  min-height: var(--site-header-height);
+  height: var(--header-height);
+  min-height: var(--header-height);
   padding: 0 clamp(16px, 3vw, 36px);
   display: flex;
   align-items: center;
@@ -23,10 +23,7 @@
   white-space: nowrap;
 }
 
-.brand strong {
-  color: var(--accent-strong);
-  font-weight: 700;
-}
+.brand strong { color: var(--accent-strong); font-weight: 700; }
 
 .brandMark,
 .accountPlaceholder {
@@ -76,39 +73,13 @@
   background: color-mix(in srgb, var(--accent) 14%, transparent);
 }
 
-.accountPlaceholder {
-  flex: 0 0 auto;
-  color: var(--muted);
-}
+.accountPlaceholder { flex: 0 0 auto; color: var(--muted); }
 
 @media (max-width: 540px) {
-  .siteHeader {
-    gap: 5px;
-    padding-inline: 10px;
-  }
-
-  .brand {
-    gap: 6px;
-    font-size: 0.62rem;
-    overflow: hidden;
-  }
-
-  .navigation {
-    gap: 0;
-  }
-
-  .headerActions {
-    gap: 5px;
-  }
-
-  .navLink {
-    padding-inline: 7px;
-    font-size: 0.62rem;
-  }
-
-  .brandMark,
-  .accountPlaceholder {
-    width: 28px;
-    height: 28px;
-  }
+  .header { gap: 5px; padding-inline: 10px; }
+  .brand { gap: 6px; font-size: 0.62rem; overflow: hidden; }
+  .navigation { gap: 0; }
+  .headerActions { gap: 5px; }
+  .navLink { padding-inline: 7px; font-size: 0.62rem; }
+  .brandMark, .accountPlaceholder { width: 28px; height: 28px; }
 }

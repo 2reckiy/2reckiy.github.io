@@ -3,6 +3,18 @@
 .compact.widgetContainer .art { width: 24px; height: 24px; }
 .compact.widgetContainer .song, .compact.widgetContainer .artist { max-width: 105px; }
 .compact.offline { padding: 4px 7px; }
+.listeningLabel {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  margin-bottom: 2px;
+  color: var(--muted);
+  font-size: 0.48rem;
+  line-height: 1;
+  white-space: nowrap;
+}
+.listeningLabel .spotifyLogo { width: 10px; height: 10px; }
 .widget {
   display: inline-flex;
   max-width: 330px;
@@ -88,6 +100,8 @@ button.widget:focus-visible { outline: 2px solid var(--accent-strong); outline-o
   .artist { font-size: 0.48rem; }
   .countdown { font-size: 0.5rem; }
   .spotifyLogo { width: 14px; height: 14px; }
+  .listeningLabel { gap: 3px; font-size: 0.4rem; }
+  .listeningLabel .spotifyLogo { width: 9px; height: 9px; }
   .spinner { width: 15px; height: 15px; }
   .offlineText { font-size: 0.5rem; }
   .errorText { font-size: 0.5rem; }
